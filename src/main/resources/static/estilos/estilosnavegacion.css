@@ -1,0 +1,32 @@
+body{
+    width: 1500px;
+    margin: 20px auto;
+    background: rgb(219, 219, 200);
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+
+section{
+    height: 300px;
+    display: flex;
+    justify-content: space-around;
+    gap:10px;
+}
+
+aside{
+    height: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.navegacion{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+a{ 
+    text-decoration: none;
+}

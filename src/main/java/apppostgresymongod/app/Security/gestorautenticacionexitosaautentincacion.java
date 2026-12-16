@@ -20,11 +20,11 @@ public class gestorautenticacionexitosaautentincacion implements AuthenticationS
         Set<String> roles = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
         String contexpath = request.getContextPath();
         if (roles.contains("ROLE_ingenieroproyecto")) {
-            response.sendRedirect(contexpath + "/listaservicio");
+            response.sendRedirect(contexpath + "/listadeprogramacion");
         } else if (roles.contains("ROLE_supervisor")) {
             response.sendRedirect(contexpath + "/listadeempleados");
         } else if (roles.contains("ROLE_liderdeproyectos")) {
-            response.sendRedirect(contexpath + "/listaroles");
+            response.sendRedirect(contexpath + "/navegaciongeneral");
         } else if(roles.contains("ROLE_comercial")) {
             response.sendRedirect(contexpath+"/listadecentrocosto");
         }else if(roles.contains("ROLE_superadmin")){

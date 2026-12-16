@@ -17,10 +17,10 @@ public class securityconfig {
     private final UserDetailsService userdetailservice;
 
     private final PasswordEncoder passwordenconder;
-    
+
     @Autowired
     private gestorautenticacionexitosaautentincacion gestionautenticacion;
-    
+
     @Autowired
     public securityconfig(UserDetailsService userdetailservice, PasswordEncoder passwordenconder) {
         this.userdetailservice = userdetailservice;
@@ -29,24 +29,24 @@ public class securityconfig {
 
     @Bean
     public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
-            http.
-                    csrf(csrf -> csrf.disable()).
-                    authorizeHttpRequests(autorizacion -> autorizacion.
-                    requestMatchers("/login","/resources/**","/estilos/**").permitAll().
-                    requestMatchers("/listaservicio").hasRole("ingenieroproyecto").
-                    requestMatchers("/listadeempleados","/listadeprogramacion").hasAnyRole("supervisor","superadmin").
-                    requestMatchers("/listatrazabilidad").hasRole("liderdeproyectos").
-                    requestMatchers("/listadecentrocosto").hasRole("comercial").
-                    requestMatchers("/").hasRole("superadmin").
-                    anyRequest().authenticated()).
-                    formLogin(logi -> logi.
-                            loginPage("/login").
-                            successHandler(gestionautenticacion).
-                            permitAll()).
-                    logout(salida -> salida.
-                            logoutUrl("/logout")).
-                    exceptionHandling(excepsion -> excepsion.
-                            accessDeniedPage("/errores/403"));
-            return http.build();
+        http.
+                csrf(csrf -> csrf.disable()).
+                authorizeHttpRequests(autorizacion -> autorizacion.
+                requestMatchers("/login", "/resources/**", "/estilos/**").permitAll().
+                requestMatchers("/listaservicio", "/listadeprogramacion","/listtrazabilidad").hasAnyRole("ingenieroproyecto","liderdeproyectos").
+                requestMatchers("/listadeempleados", "/listadeprogramacion").hasAnyRole("supervisor", "superadmin").
+                requestMatchers("/navegaciongeneral").hasRole("liderdeproyectos").
+                requestMatchers("/listadecentrocosto").hasRole("comercial").
+                requestMatchers("/").hasRole("superadmin").
+                anyRequest().authenticated()).
+                formLogin(logi -> logi.
+                loginPage("/login").
+                successHandler(gestionautenticacion).
+                permitAll()).
+                logout(salida -> salida.
+                logoutUrl("/logout")).
+                exceptionHandling(excepsion -> excepsion.
+                accessDeniedPage("/errores/403"));
+        return http.build();
     }
 }

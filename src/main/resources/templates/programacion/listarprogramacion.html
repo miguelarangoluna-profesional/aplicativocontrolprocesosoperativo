@@ -100,7 +100,7 @@
                                             Editar
                                         </a>
                                     </th:block>
-                                    <th:block th:if="${listaprogra.estadoasignacion=='asignado'}">
+                                    <th:block th:if="${listaprogra.estadoasignacion=='asignado' or listaprogra.estadoasignacion=='sin asignar tareas'}">
                                         <!--<a th:href="@{'/listartrazabilidadporservicio/'+${listaprogra.servicio?.codigoservicio}+'/'+${listaprogra.codigoprogramacion}}" th:text="${'Agregar actividad'}"-->
                                         <a th:href="@{'/programartareas/'+${listaprogra.codigoprogramacion}}" th:text="${'Agregar actividad'}"
                                            class="btn btn-light btn-sm btn-custom">

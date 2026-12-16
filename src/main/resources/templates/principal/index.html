@@ -124,7 +124,7 @@
                                     <i class="bi bi-diagram-3 me-2 fs-5"></i>Trazabilidad
                                 </a>
                             </div>
-                            <div sec:authorize="hasAnyRole('supervisor','superadmin')">
+                            <div sec:authorize="hasAnyRole('supervisor','superadmin','ingenieroproyecto')">
                                 <div class="col-sm-6 col-md-4">
                                     <a th:href="@{/listadeprogramacion}" class="btn-sky-module">
                                         <i class="bi bi-calendar-week me-2 fs-5"></i>Programación
@@ -174,6 +174,9 @@
                             </a>
                             <a th:href="@{/listatest}" class="btn-sky-practice">
                                 <i class="bi bi-bug me-2"></i>Formulario Test
+                            </a>
+                            <a th:href="@{/formulariotestswitch}" class="btn-sky-practice">
+                                <i class="bi bi-bug me-2"></i>Formulario switch
                             </a>
                         </div>
 

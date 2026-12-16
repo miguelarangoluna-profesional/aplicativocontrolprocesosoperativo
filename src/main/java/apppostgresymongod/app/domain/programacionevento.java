@@ -43,6 +43,6 @@ public class programacionevento implements Serializable{
     @ToString.Include
     private empleado empleado;
     
-    @OneToMany(mappedBy = "programaasignado",fetch = FetchType.EAGER,cascade = {CascadeType.REMOVE,CascadeType.PERSIST},orphanRemoval = true)
+    @OneToMany(mappedBy = "programaasignado",fetch = FetchType.LAZY,cascade = {CascadeType.ALL},orphanRemoval = true)
     List<trazabilidad> listatrazabilidad;
 }

@@ -3,8 +3,10 @@ package apppostgresymongod.app.web;
 import apppostgresymongod.app.domain.adicional;
 import apppostgresymongod.app.domain.empleado;
 import apppostgresymongod.app.domain.producto;
+import apppostgresymongod.app.domain.trazabilidad;
 import apppostgresymongod.app.service.empleadoservice;
 import apppostgresymongod.app.service.productoservice;
+import apppostgresymongod.app.service.programacioneventoservice;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,6 +28,9 @@ public class Controlador_Test {
 
     @Autowired
     private productoservice pservice;
+    
+    @Autowired
+    private programacioneventoservice pgservice;
     
     @Autowired
     private empleadoservice eservice;
@@ -56,6 +61,8 @@ public class Controlador_Test {
         return "test/test1";
     }
 
+    
+    
     @GetMapping("/inicio")
     public String inicio() {
         System.out.println("inicio");
@@ -183,6 +190,14 @@ public class Controlador_Test {
         modelo.addAttribute("listaempleado", lista);
         modelo.addAttribute("empleado",new empleado());
         return "redirect:/";
+    }
+    
+    @GetMapping("/formulariotestswitch")
+    public String formulariotestswitch(Model modelo){
+        modelo.addAttribute("contadordeprogramas", pgservice.contadorfilas());
+        modelo.addAttribute("listaprogramacion", pgservice.listarprogramacion());
+        modelo.addAttribute("trazabilidad", new trazabilidad());
+        return "test/listapracticatest";
     }
     
 }

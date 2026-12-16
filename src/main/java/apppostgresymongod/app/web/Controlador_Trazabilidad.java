@@ -77,12 +77,7 @@ public class Controlador_Trazabilidad {
     public String deletetrazabilidad(@PathVariable ("codigotrazabilidad") int codetrazabilidad,
             trazabilidad tr) {
         System.out.println("codigo de trazabilidad para eliminar: "+codetrazabilidad);
-//        tr = trservice.buscartrazabilidad(tr);
         trservice.borradodirecto(codetrazabilidad);
-        
-//        trservice.eliminartrazabilidad(tr);
-//        trservice.deletetrazabilidad(codetrazabilidad);
-//        trservice.deletetrazabilidad(codetrazabilidad);
         System.out.println("codigo trazabilidad "+codetrazabilidad);
         System.out.println("trazabilidad: "+tr);
         return "redirect:/listartrazabilidad";

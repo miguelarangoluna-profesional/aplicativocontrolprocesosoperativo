@@ -33,5 +33,10 @@ public class controlador {
     public String mensaje(){
         return "redirect:/reportes";
     }
+    
+    @GetMapping("/navegaciongeneral")
+    public String navegaciongeneral(){
+        return "principal/navegaciongeneral";
+    }
 
 }
