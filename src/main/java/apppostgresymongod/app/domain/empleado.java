@@ -7,6 +7,7 @@ package apppostgresymongod.app.domain;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 import java.io.Serializable;
+import java.util.List;
 import lombok.*;
 
 /**
@@ -53,6 +54,9 @@ public class empleado implements Serializable {
     @ToString.Include
     @NotEmpty(message = "Debe digitar este campo")
     private String profesion;
+    
+    @OneToMany(mappedBy = "empleado",fetch = FetchType.EAGER,orphanRemoval = true)
+    private List<usuario> listausuario;
     
     
     

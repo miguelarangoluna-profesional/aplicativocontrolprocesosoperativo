@@ -67,6 +67,7 @@
                                 <th>Nombres</th>
                                 <th>Apellidos</th>
                                 <th>Correo</th>
+                                <th>Cargo</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -80,13 +81,9 @@
 
                                 <td th:text="${listaempl.correo}"></td>
 
-                               <!-- <td th:text="${listaservi?.cargo}"></td>
-
-                                <td  th:text="${#numbers.formatDecimal(listaservi?.salario,3,'POINT',2,'COMMA')}"></td>
-
-                                <!--<td th:text="${#numbers.formatDecimal(valor,4,'POINT',2,'COMMA')}"></td>
-
-                                <td th:text="${#numbers.formatDecimal(listaservi?.salario,3,'POINT',2,'COMMA')}"></td>-->
+                                <td th:each="usuario :${listaempl.listausuario}"
+                                    th:text="${usuario.rol.cargo}"
+                                    ></td>
 
                                 <td>
                                     <a th:href="@{'/eliminarempleado/' + ${listaempl.codigoempleado}}"

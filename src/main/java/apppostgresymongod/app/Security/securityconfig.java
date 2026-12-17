@@ -26,27 +26,66 @@ public class securityconfig {
         this.userdetailservice = userdetailservice;
         this.passwordenconder = passwordenconder;
     }
+    
+    /*
+    @Bean
+    public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
+        http.
+            csrf(csrf -> csrf.disable()).
+            authorizeHttpRequests(autorizacion -> autorizacion.
+            requestMatchers("/login", "/resources/**", "/estilos/**").
+            permitAll().
+            requestMatchers("/listaservicio", "/listadeprogramacion", "/listtrazabilidad").
+            hasAnyRole("ingenieroproyecto", "liderdeproyectos").
+            requestMatchers("/listadeempleados", "/listadeprogramacion").
+            hasAnyRole("supervisor", "superadmin").
+            requestMatchers("/navegaciongeneral").
+            hasRole("liderdeproyectos").
+            requestMatchers("/listadecentrocosto").
+            hasRole("comercial").
+            requestMatchers("/").
+            hasRole("superadmin").
+            anyRequest().authenticated()).
+            formLogin(logi -> logi.
+            loginPage("/login").
+            successHandler(gestionautenticacion).
+            permitAll()).
+            logout(salida -> salida.
+            logoutUrl("/logout")).
+            exceptionHandling(excepsion -> excepsion.
+            accessDeniedPage("/errores/403"));
+        return http.build();
+    }
+    */
 
     @Bean
     public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
         http.
-                csrf(csrf -> csrf.disable()).
-                authorizeHttpRequests(autorizacion -> autorizacion.
-                requestMatchers("/login", "/resources/**", "/estilos/**").permitAll().
-                requestMatchers("/listaservicio", "/listadeprogramacion","/listtrazabilidad").hasAnyRole("ingenieroproyecto","liderdeproyectos").
-                requestMatchers("/listadeempleados", "/listadeprogramacion").hasAnyRole("supervisor", "superadmin").
-                requestMatchers("/navegaciongeneral").hasRole("liderdeproyectos").
-                requestMatchers("/listadecentrocosto").hasRole("comercial").
-                requestMatchers("/").hasRole("superadmin").
-                anyRequest().authenticated()).
-                formLogin(logi -> logi.
-                loginPage("/login").
-                successHandler(gestionautenticacion).
-                permitAll()).
-                logout(salida -> salida.
-                logoutUrl("/logout")).
-                exceptionHandling(excepsion -> excepsion.
-                accessDeniedPage("/errores/403"));
+            csrf(csrf -> csrf.disable()).
+            authorizeHttpRequests(autorizacion -> autorizacion.
+            requestMatchers("/login", "/resources/**", "/estilos/**").
+            permitAll().
+            requestMatchers("/listaservicio", "/listadeprogramacion", "/listtrazabilidad","/navegaciongeneral").
+            hasAnyRole("ingenieroproyecto", "liderdeproyectos","supervisor", "superadmin","comercial").
+            requestMatchers("/listaservicio", "/listadeprogramacion", "/listtrazabilidad","/listadeempleados", "/listadeprogramacion").
+            hasAnyRole("supervisor", "superadmin").
+            requestMatchers("/navegaciongeneral").
+            hasRole("superadmin").
+            requestMatchers("/navegaciongeneral").
+            hasAnyRole("superadmin","supervisor").
+            requestMatchers("/").
+            hasRole("superadmin").
+            requestMatchers("/listadecentrocosto").
+            hasRole("liderdeproyectos").
+            anyRequest().authenticated()).
+            formLogin(logi -> logi.
+            loginPage("/login").
+            successHandler(gestionautenticacion).
+            permitAll()).
+            logout(salida -> salida.
+            logoutUrl("/logout")).
+            exceptionHandling(excepsion -> excepsion.
+            accessDeniedPage("/errores/403"));
         return http.build();
     }
 }

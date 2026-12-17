@@ -50,8 +50,7 @@ public class usuario implements Serializable{
     @ToString.Include
     private tipousuario tipousuario;
     
-    @ManyToOne(fetch = FetchType.EAGER,optional = true)
+    @ManyToOne(fetch = FetchType.LAZY,optional = true)
     @JoinColumn(name = "cod_empleado",referencedColumnName = "codigoempleado")
-    @ToString.Include
     private empleado empleado;
 }
