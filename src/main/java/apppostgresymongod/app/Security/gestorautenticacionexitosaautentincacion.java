@@ -24,7 +24,7 @@ public class gestorautenticacionexitosaautentincacion implements AuthenticationS
         } else if (roles.contains("ROLE_supervisor")) {
             response.sendRedirect(contexpath + "/navegaciongeneral");
         } else if (roles.contains("ROLE_liderdeproyectos")) {
-            response.sendRedirect(contexpath + "/listadecentrocosto");
+            response.sendRedirect(contexpath + "/navegaciongeneral");
         } else if(roles.contains("ROLE_comercial")) {
             response.sendRedirect(contexpath+"/navegaciongeneral");
         }else if(roles.contains("ROLE_superadmin")){
@@ -33,5 +33,4 @@ public class gestorautenticacionexitosaautentincacion implements AuthenticationS
             response.sendRedirect(contexpath + "/errores/403");
         }
     }
-
 }

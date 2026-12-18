@@ -26,7 +26,7 @@ public class securityconfig {
         this.userdetailservice = userdetailservice;
         this.passwordenconder = passwordenconder;
     }
-    
+
     /*
     @Bean
     public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
@@ -56,8 +56,9 @@ public class securityconfig {
             accessDeniedPage("/errores/403"));
         return http.build();
     }
-    */
+     */
 
+ /*
     @Bean
     public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
         http.
@@ -86,6 +87,43 @@ public class securityconfig {
             logoutUrl("/logout")).
             exceptionHandling(excepsion -> excepsion.
             accessDeniedPage("/errores/403"));
+        return http.build();
+    }
+     */
+    @Bean
+    public SecurityFilterChain securityfiltechain(HttpSecurity http) throws Exception {
+        http.
+                csrf(csrf -> csrf.disable()).
+                authorizeHttpRequests(autorizacion -> autorizacion.
+                requestMatchers("/login", "/resources/**", "/estilos/**").
+                permitAll().
+                        //Ventana navegacion todos los roles
+                requestMatchers("/navegaciongeneral").
+                        hasAnyRole("comercial","ingenieroproyecto","liderdeproyectos","supervisor","superadmin","admin").
+                        //ingenieroproyecto,liderproyecto,supervisor,admin -> actividades
+                requestMatchers("/listtrazabilidad").
+                        hasAnyRole("ingenieroproyecto","liderdeproyectos","supervisor","admin","superadmin").
+                        //comercial,superadmin,admin -> ordencompra,clientes,servicio
+                requestMatchers("/listadeordenesdecompra","/listadodecliente","/listaservicio").
+                        hasAnyRole("comercial","supervisor","admin").
+                        //supervisor,superadmin,admin -> programacion
+                requestMatchers("/listadeprogramacion").
+                        hasAnyRole("supervisor","superadmin","admin").
+                        // superadmin,admin -> empleados, centrodecostos
+                requestMatchers("/listadeempleados","/listadecentrocosto").
+                        hasAnyRole("superadmin","admin").
+                        //superadmin,admin -> ventana principal
+                requestMatchers("/").
+                hasRole("superadmin").
+                anyRequest().authenticated()).
+                formLogin(logi -> logi.
+                loginPage("/login").
+                successHandler(gestionautenticacion).
+                permitAll()).
+                logout(salida -> salida.
+                logoutUrl("/logout")).
+                exceptionHandling(excepsion -> excepsion.
+                accessDeniedPage("/errores/403"));
         return http.build();
     }
 }
