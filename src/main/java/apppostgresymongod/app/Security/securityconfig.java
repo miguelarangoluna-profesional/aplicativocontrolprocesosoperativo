@@ -105,7 +105,7 @@ public class securityconfig {
                         hasAnyRole("ingenieroproyecto","liderdeproyectos","supervisor","admin","superadmin").
                         //comercial,superadmin,admin -> ordencompra,clientes,servicio
                 requestMatchers("/listadeordenesdecompra","/listadodecliente","/listaservicio").
-                        hasAnyRole("comercial","supervisor","admin").
+                        hasAnyRole("comercial","admin","superadmin").
                         //supervisor,superadmin,admin -> programacion
                 requestMatchers("/listadeprogramacion").
                         hasAnyRole("supervisor","superadmin","admin").

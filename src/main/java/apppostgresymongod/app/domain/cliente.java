@@ -35,7 +35,7 @@ public class cliente implements Serializable{
     @ToString.Include
     private String celular;
     
-    @OneToMany(mappedBy = "cliente",cascade = {CascadeType.MERGE,CascadeType.PERSIST},fetch = FetchType.EAGER,orphanRemoval = true)
+    @OneToMany(mappedBy = "cliente",cascade = {CascadeType.ALL},fetch = FetchType.LAZY,orphanRemoval = true)
     private List<ordencompra> listaordencompra;
     
 }

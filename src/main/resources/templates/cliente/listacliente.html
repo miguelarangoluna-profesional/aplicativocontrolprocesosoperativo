@@ -82,24 +82,28 @@
 
                                 <td th:text="${listacl.direccion}"></td>
 
-                               <!-- <td th:text="${listaservi?.cargo}"></td>
-
-                                <td  th:text="${#numbers.formatDecimal(listaservi?.salario,3,'POINT',2,'COMMA')}"></td>
-
-                                <!--<td th:text="${#numbers.formatDecimal(valor,4,'POINT',2,'COMMA')}"></td>
-
-                                <td th:text="${#numbers.formatDecimal(listaservi?.salario,3,'POINT',2,'COMMA')}"></td>-->
-
                                 <td>
-                                    <a th:href="@{'/eliminarcliente/' + ${listacl.codigocliente}}"
-                                       class="btn btn-danger btn-sm btn-custom">
-                                        Eliminar
-                                    </a>
-                                    <a th:href="@{editarcliente(codigocliente=${listacl.codigocliente})}"
+                                    <form th:action="@{/eliminarcliente/{idcliente}(idcliente=${listacl.codigocliente})}" 
+                                          method="post" 
+                                          style="display:inline;"
+                                          onsubmit="return confirm('¿Seguro que deseas eliminar este cliente?');">
+                                        <button type="submit" 
+                                                name="accion"
+                                                value="accion1"
+                                                class="btn btn-danger btn-sm btn-custom">
+                                            Eliminar
+                                        </button>
+                                    <a th:href="@{/editarcliente(codigocliente=${listacl.codigocliente})}"
                                        class="btn btn-success btn-sm btn-custom">
                                         Editar
                                     </a>
+
+                                    <!--<a th:href="@{'/eliminarcliente/' + ${listacl.codigocliente}}"
+                                       class="btn btn-danger btn-sm btn-custom">
+                                        Eliminar
+                                    </a>-->
                                 </td>
+
                             </tr>
                         </tbody>
 

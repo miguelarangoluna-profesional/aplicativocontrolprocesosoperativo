@@ -12,14 +12,16 @@ import lombok.*;
 @Table(name = "ordencompra")
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class ordencompra implements Serializable{
     private static final long SerialversionUID = 1L;
     
     @Id
     @Column(name = "codigoordencompra")
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @EqualsAndHashCode.Include
     private Integer codigoordencompra;
-    
+
     private LocalDate fechacreacion;
     
     private LocalDate fechaupdate;

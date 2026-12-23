@@ -50,7 +50,12 @@
 
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <h2 class="fw-bold">Registrar trazabilidad con su orden de servicio</h2>
-                <a th:href="@{/}" class="btn btn-secondary btn-custom">← Principal</a>
+                <th:block sec:authorize="hasAnyRole('superadmin','ingenieroproyecto')">
+                    <a th:href="@{/listtrazabilidad}" class="btn btn-warning btn-custom">Ir a trazabilidad</a>
+                </th:block>
+                <th:block sec:authorize="hasRole('superadmin')">
+                    <a th:href="@{/}" class="btn btn-info btn-custom">← Principal</a>
+                </th:block>
             </div>
 
             <div class="card-custom">

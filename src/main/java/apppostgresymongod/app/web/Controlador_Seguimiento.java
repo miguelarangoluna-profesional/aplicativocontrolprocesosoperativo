@@ -26,6 +26,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -131,6 +132,7 @@ public class Controlador_Seguimiento {
 
     @GetMapping("/listtrazabilidad")
     public String listatrazabilidad(Model modelo) {
+        
         modelo.addAttribute("cantidadtrababilidad", tzservice.contaractividades());
         modelo.addAttribute("listatrazabilidad", tzservice.listartrazabilidad());
         return "trazabilidad/listatrazabilidad";
@@ -215,5 +217,19 @@ public class Controlador_Seguimiento {
         sservice.eliminarservicio(s);
         return "redirect:/listaservicio";
     }
+    
+    @PostMapping("/eliminarcliente/{codigocliente}")
+    public String deletecliente(@PathVariable("codigocliente") int codecliente,
+            @RequestParam("accion") String acciones
+            ){
+        System.out.println("las accion a realizar es: "+acciones);
+        System.out.println("metodo para eliminar cliente: "+codecliente);
+        cliente c = new cliente();
+        c.setCodigocliente(codecliente);
+//        clienteservice.eliminarcliente(c);
+        return "redirect:/listadodecliente";
+    }
+    
+    
 
 }

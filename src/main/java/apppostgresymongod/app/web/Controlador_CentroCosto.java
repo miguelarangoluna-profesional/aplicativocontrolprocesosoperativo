@@ -42,7 +42,7 @@ public class Controlador_CentroCosto {
         }
         ccservice.guardarcentrocosto(cc);
         log.info("Guardado el centro de costo: {}",cc);
-        return "redirect:/";
+        return "redirect:/listadecentrocosto";
     }
     
     @GetMapping("/eliminarcentrocosto")

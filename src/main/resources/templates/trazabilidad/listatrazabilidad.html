@@ -48,10 +48,10 @@
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <h2 class="fw-bold">Lista de trazabilidad</h2>
                 <div>
-                    <th:block sec:authorize="hasRole('admin')">
+                    <th:block sec:authorize="hasAnyRole('admin','superadmin')">
                         <a th:href="@{/}" class="btn btn-light btn-custom me-2"> ← Principal</a>
                     </th:block>
-                    <th:block sec:authorize="hasRole('ingenieroproyecto')">
+                    <th:block sec:authorize="hasAnyRole('ingenieroproyecto','superadmin')">
                         <a th:href="@{/agregartrazabilidad}" class="btn btn-success btn-custom">
                             + Registrar trazabilidad
                         </a>

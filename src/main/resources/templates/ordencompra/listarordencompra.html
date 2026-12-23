@@ -54,7 +54,7 @@
                 <h2 class="fw-bold">Lista de ordenes de compra</h2>
                 <div>
                     <a th:href="@{/}" class="btn btn-light btn-custom me-2">← Principal</a>
-                    <a th:href="@{/agregarservicio}" class="btn btn-success btn-custom">
+                    <a th:href="@{/agregarcompra}" class="btn btn-success btn-custom">
                         + Registrar orden de compra
                     </a>
                 </div>
@@ -90,10 +90,12 @@
                                 <td th:text="${listaoc.cliente?.razonsocial}"></td>
                                 
                                 <td>
-                                    <a th:href="@{'/eliminarservicio/' + ${listaoc.codigoordencompra}}"
-                                       class="btn btn-danger btn-sm btn-custom">
+                                    <a th:href="@{/eliminarordencompra/{idoc}(idoc=${listaoc.codigoordencompra})}" class="btn btn-danger btn-sm btn-custom">
                                         Eliminar
                                     </a>
+                                    <!--<a th:href="@{'/eliminarordencompra/' + ${listaoc.codigoordencompra}}" class="btn btn-danger btn-sm btn-custom">
+                                        Eliminar
+                                    </a>-->
                                     <a th:href="@{editarservicio(codigoordencompra=${listaoc.codigoordencompra})}"
                                        class="btn btn-success btn-sm btn-custom">
                                         Editar
