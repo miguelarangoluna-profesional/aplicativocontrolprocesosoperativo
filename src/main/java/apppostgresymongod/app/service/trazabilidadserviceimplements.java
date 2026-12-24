@@ -3,6 +3,7 @@ package apppostgresymongod.app.service;
 import apppostgresymongod.app.dao.trazabilidadDAO;
 import apppostgresymongod.app.domain.programacionevento;
 import apppostgresymongod.app.domain.trazabilidad;
+import apppostgresymongod.app.domain.usuario;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,9 @@ public class trazabilidadserviceimplements implements trazabilidadservice{
     
     @Autowired
     private programacioneventoservice pgservice;
+    
+    @Autowired
+    private usuarioservice uservice;
     
     @Override
     @Transactional(readOnly = true)
@@ -86,5 +90,30 @@ public class trazabilidadserviceimplements implements trazabilidadservice{
     public void borradodirecto(int codigo) {
         tdao.eliminaregistro(codigo);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<trazabilidad> usuariopornombretrazabilidad(String nombreusuario) {
+        return tdao.findByProgramaasignado_Empleado_Listausuario_Nombre(nombreusuario);
+    }
+
+    @Override
+    public Long contadorpornombre(String nombre) {
+        return tdao.countByProgramaasignado_Empleado_Listausuario_Nombre(nombre);
+    }
+
+    @Override
+    public String buscarolpornombre(String nombre) {
+        usuario us = new usuario();
+        us.setNombre(nombre);
+        us = uservice.buscarpornombre(nombre);
+        String nombrerol = us.getRol().getCargo();
+        String[] partes = nombrerol.split("_");
+        nombrerol = partes[1];
+        return nombrerol;
+    }
+    
+    
+    
     
 }

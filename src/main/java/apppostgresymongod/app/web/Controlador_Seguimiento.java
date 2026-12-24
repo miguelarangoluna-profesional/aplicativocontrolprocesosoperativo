@@ -20,6 +20,8 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -55,7 +57,7 @@ public class Controlador_Seguimiento {
 
     @Autowired
     private trazabilidadservice tzservice;
-    
+
     @GetMapping("/asignaractividad")
     public ResponseEntity listaractividad() {
         var lista = sservice.listarservicio();
@@ -131,11 +133,19 @@ public class Controlador_Seguimiento {
     }
 
     @GetMapping("/listtrazabilidad")
-    public String listatrazabilidad(Model modelo) {
-        
-        modelo.addAttribute("cantidadtrababilidad", tzservice.contaractividades());
-        modelo.addAttribute("listatrazabilidad", tzservice.listartrazabilidad());
-        return "trazabilidad/listatrazabilidad";
+    public String listatrazabilidad(Model modelo, Authentication auth) {
+        String nameusuario = auth.getName();
+        var listatest = tzservice.usuariopornombretrazabilidad(nameusuario);
+        String rolpornombre = tzservice.buscarolpornombre(nameusuario);
+        if(rolpornombre.equals("superadmin")){
+            modelo.addAttribute("cantidadtrababilidad", tzservice.contaractividades());
+            modelo.addAttribute("listatrazabilidad", tzservice.listartrazabilidad());
+            return "trazabilidad/listatrazabilidad";
+        }else{
+            modelo.addAttribute("cantidadtrababilidad", tzservice.contadorpornombre(nameusuario));
+             modelo.addAttribute("listatrazabilidad", listatest);
+             return "trazabilidad/listatrazabilidad";
+        }
     }
 
     @GetMapping("/agregartrazabilidad")
@@ -144,7 +154,7 @@ public class Controlador_Seguimiento {
         modelo.addAttribute("trazabilidad", new trazabilidad());
         return "trazabilidad/formulariotrazabilidad";
     }
-    
+
     @GetMapping("/listadeprogramacion")
     public String listaprogramacion(Model modelo) {
         modelo.addAttribute("listaprogramacion", peservice.listarprogramacion());
@@ -190,46 +200,42 @@ public class Controlador_Seguimiento {
         redireccionar.addFlashAttribute("proceso", procesointerno.values());
         redireccionar.addFlashAttribute("mensaje", nombre);
         System.out.println("Estado: " + nombre);
-        areasinternas[] area= areasinternas.values();
-        
-        
+        areasinternas[] area = areasinternas.values();
         if (nombre.equals(areasinternas.SINASIGNAR.toString())) {
-            System.out.println("Este es el codigo 1: "+areasinternas.ASIGNADO.getEstado()+" ** "+areasinternas.ASIGNADO.getValor());
+            System.out.println("Este es el codigo 1: " + areasinternas.ASIGNADO.getEstado() + " ** " + areasinternas.ASIGNADO.getValor());
         } else if (nombre.equals(areasinternas.ASIGNADO.toString())) {
-            System.out.println("Estas en el proceso de: "+nombre);
+            System.out.println("Estas en el proceso de: " + nombre);
         } else if (nombre.equals(areasinternas.EJECUTADO.toString())) {
-            System.out.println("\"Estas en el proceso de: "+nombre);
+            System.out.println("\"Estas en el proceso de: " + nombre);
         } else if (nombre.equals(areasinternas.SEGUIMIENTO.toString())) {
-            System.out.println("Estas en el proceso de: "+nombre);
-        } else if(nombre.equals(areasinternas.COMPLETADO.toString())){
-            System.out.println("Estas en el proceso de: "+nombre);
-        }else {
+            System.out.println("Estas en el proceso de: " + nombre);
+        } else if (nombre.equals(areasinternas.COMPLETADO.toString())) {
+            System.out.println("Estas en el proceso de: " + nombre);
+        } else {
             System.out.println("no hay nada");
-            String result = (nombre.equals(areasinternas.ASIGNADO))?"cierto":"no cierto";
+            String result = (nombre.equals(areasinternas.ASIGNADO)) ? "cierto" : "no cierto";
             System.out.println(result);
         }
         return "redirect:/";
     }
-    
+
     @GetMapping("/eliminarservicio/{codigoservicio}")
-    public String eliminarservicio(servicio s){
-        System.out.println("el servicio a eliminar tiene el codigo: "+s.getCodigoservicio());
+    public String eliminarservicio(servicio s) {
+        System.out.println("el servicio a eliminar tiene el codigo: " + s.getCodigoservicio());
         sservice.eliminarservicio(s);
         return "redirect:/listaservicio";
     }
-    
+
     @PostMapping("/eliminarcliente/{codigocliente}")
     public String deletecliente(@PathVariable("codigocliente") int codecliente,
             @RequestParam("accion") String acciones
-            ){
-        System.out.println("las accion a realizar es: "+acciones);
-        System.out.println("metodo para eliminar cliente: "+codecliente);
+    ) {
+        System.out.println("las accion a realizar es: " + acciones);
+        System.out.println("metodo para eliminar cliente: " + codecliente);
         cliente c = new cliente();
         c.setCodigocliente(codecliente);
 //        clienteservice.eliminarcliente(c);
         return "redirect:/listadodecliente";
     }
-    
-    
 
 }

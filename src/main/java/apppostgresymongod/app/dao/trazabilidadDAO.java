@@ -27,4 +27,10 @@ public interface trazabilidadDAO extends JpaRepository<trazabilidad, Integer>{
     @Query("delete from trazabilidad t where t.codigotrazabilidad =:codigo")
     void eliminaregistro(@Param("codigo") int codigo);
     
+    public List<trazabilidad> findByProgramaasignado_Empleado_Listausuario_Nombre(String nombreusuario);
+            
+    long countByProgramaasignado_Empleado_Listausuario_Nombre(String nombreusuario);
+    
+    
+    
 }

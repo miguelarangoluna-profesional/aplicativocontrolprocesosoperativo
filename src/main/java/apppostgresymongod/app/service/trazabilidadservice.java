@@ -24,5 +24,11 @@ public interface trazabilidadservice {
     
     public Long contaractividades();
     
+    public List<trazabilidad> usuariopornombretrazabilidad(String nombreusuario);
+    
+    
+    public Long contadorpornombre(String nombre);
+    
+    public String buscarolpornombre(String nombre);
     
 }

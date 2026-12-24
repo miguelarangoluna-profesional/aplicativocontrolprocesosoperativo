@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -105,7 +107,10 @@ public class Controlador_Test {
     }
 
     @GetMapping("/listatest")
-    public String listatest(Model modelo) {
+    public String listatest(Model modelo, Authentication auth) {
+        UserDetails userdetail = (UserDetails) auth.getPrincipal();
+        System.out.println("el nombre es: "+userdetail.getUsername());
+        System.out.println("la clave es: "+userdetail.getPassword());
         modelo.addAttribute("empleado", new empleado());
         modelo.addAttribute("listaproducto", pservice.listarproducto());
         return "test/listatest";

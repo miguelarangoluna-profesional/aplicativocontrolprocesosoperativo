@@ -53,4 +53,6 @@ public class usuario implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY,optional = true)
     @JoinColumn(name = "cod_empleado",referencedColumnName = "codigoempleado")
     private empleado empleado;
+
+    
 }
