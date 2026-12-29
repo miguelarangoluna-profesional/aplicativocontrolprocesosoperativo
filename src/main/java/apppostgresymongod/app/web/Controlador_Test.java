@@ -4,10 +4,12 @@ import apppostgresymongod.app.domain.adicional;
 import apppostgresymongod.app.domain.empleado;
 import apppostgresymongod.app.domain.producto;
 import apppostgresymongod.app.domain.trazabilidad;
+import apppostgresymongod.app.procesos.leerlista;
 import apppostgresymongod.app.service.empleadoservice;
 import apppostgresymongod.app.service.productoservice;
 import apppostgresymongod.app.service.programacioneventoservice;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
@@ -203,6 +205,51 @@ public class Controlador_Test {
         modelo.addAttribute("listaprogramacion", pgservice.listarprogramacion());
         modelo.addAttribute("trazabilidad", new trazabilidad());
         return "test/listapracticatest";
+    }
+    
+    @GetMapping("/test")
+    public String pruebatest(RedirectAttributes redireccionar){
+        System.out.println("estas en el metodo de prueba test");
+        leerlista listadatos;
+        List<Object> listaobjeto = List.of(
+                List.of("miguel",12402047,"miguelarango3777@hotmail.com"),
+                List.of("javier",85270970,"javierarango7@gmail.com"),
+                List.of("David",1245344,"davidarango7@gmail.com"));
+        
+        listaobjeto.forEach(System.out::println);
+        
+        List<Object> listaobjeto1 = new ArrayList<>();
+        
+        listaobjeto1.add("miguel");
+        listaobjeto1.add("david");
+        listaobjeto1.add("javier");
+        listaobjeto1.add("maria");
+        listaobjeto1.add("ines");
+        listaobjeto1.add("miryan");
+        
+        listaobjeto1.forEach(System.out::println);
+        
+        List<String> lista2 = listaobjeto1.stream().
+                map(a -> (String)a).
+                collect(Collectors.toList());
+        
+        lista2.forEach(System.out::println);
+        
+        List<Object[]> listavector = listaobjeto.stream().
+                map(a -> ((List<?>)a).toArray()).
+                collect(Collectors.toList());
+        listavector.forEach(System.out::println);
+        
+        leerlista<String> lee = new leerlista<>("miguel");
+        System.out.println("lee "+lee.getDato());
+        
+        redireccionar.addFlashAttribute("mensajeprueba", "mensaje desde el controlador test");
+        return "redirect:/";
+    }
+    
+    public List<?> descifrar(List<?> li){
+        List<?> lista=li;
+        return lista;
     }
     
 }

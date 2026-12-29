@@ -20,15 +20,6 @@
                     </button>
                 </form>
             </header>
-            <!--
-            <nav class="row">
-                <div class="navegacion col">
-                    <a th:href="@{/}">Enlace 1</a>
-                    <a th:href="@{/}">Enlace 2</a>
-                    <a th:href="@{/}">Enlace 3</a>
-                    <a th:href="@{/}">Enlace 4</a>
-                </div>
-            </nav>-->
             <main class="row m-1 align-items-start">
                 <p sec:authentication="name"></p>
                 <p sec:authentication="principal.authorities"></p>
@@ -85,7 +76,7 @@
                             2 days ago
                         </div>
                     </div>
-                    <div class="card card-translucent" style="width: 18rem;"
+                    <div class="card card-translucent" style="width: 20rem;"
                          sec:authorize="hasAnyRole('ingenieroproyecto','liderdeproyectos')">
                         <div class="card-header">
                             Operativa
@@ -103,10 +94,10 @@
                             </div>
                         </div>
                         <div class="card-footer fg-2">
-                            2 days ago
+                            <p th:text="|La fecha es: ${fecha}|"></p>
                         </div>
                     </div>
-                    <div class="card card-translucent" style="width: 18rem;"
+                    <div class="card card-translucent" style="width: 20rem;"
                          sec:authorize="hasRole('comercial')">
                         <div class="card-header">
                             Comercial
@@ -152,7 +143,7 @@
                         </div>
                     </div>
                     <th:block sec:authorize="hasAnyRole('supervisor','superadmin')">
-                        <div class="card card-translucent" style="width: 18rem;"
+                        <div class="card card-translucent" style="width: 20rem;"
                              >
                             <div class="card-header">
                                 Super usuario

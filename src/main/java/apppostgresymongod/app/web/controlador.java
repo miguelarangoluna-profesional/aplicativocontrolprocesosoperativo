@@ -1,7 +1,9 @@
 package apppostgresymongod.app.web;
 
+import java.time.LocalDate;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
@@ -35,7 +37,9 @@ public class controlador {
     }
     
     @GetMapping("/navegaciongeneral")
-    public String navegaciongeneral(){
+    public String navegaciongeneral(Model modelo){
+        LocalDate fecha = LocalDate.now();
+        modelo.addAttribute("fecha",fecha);
         return "principal/navegaciongeneral";
     }
 

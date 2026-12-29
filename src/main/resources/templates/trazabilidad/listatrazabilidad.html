@@ -55,7 +55,9 @@
                         <a th:href="@{/agregartrazabilidad}" class="btn btn-success btn-custom">
                             + Registrar trazabilidad
                         </a>
+                        <p th:text="${mensajeprueba}"></p>
                     </th:block>
+                    <a th:href="@{/test}" th:text="${'Practica de enlace'}"></a>
                 </div>
             </div>
             <p th:text="|Se encuentra ${cantidadtrababilidad} actividades por los empleados|"></p>
